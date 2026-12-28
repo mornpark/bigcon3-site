@@ -152,6 +152,12 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .form-note{font-size:.88rem;color:#eef2ec;margin:8px 0 0}
 .lead-form a{color:#fff}
 .form-status{margin:10px 0 0;font-weight:700;color:#fff}
+.sms-consent{margin:14px 0 0;display:grid;gap:10px}
+.sms-consent label{display:flex;gap:10px;align-items:flex-start;color:#eef2ec;font-size:.82rem;line-height:1.4;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.sms-consent input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--sun)}
+.legal-links{margin:8px 0 0}
+footer .legal-links{margin:0;flex-basis:100%}
+
 
 .hero .pause{position:absolute;right:18px;bottom:16px;z-index:2;background:rgba(10,18,12,.75);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:7px 11px;font:inherit;font-size:.85rem;cursor:pointer}
 .hero .caption{position:absolute;right:120px;bottom:20px;z-index:2;margin:0;font-size:.8rem;color:#fff;background:rgba(10,18,12,.7);padding:4px 9px;border-radius:4px}
@@ -448,9 +454,16 @@ footer .site-credit{font-size:.82rem;opacity:.85}
           </div>
           <div class="hp" aria-hidden="true"><label for="f-web">Leave empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
+
+        <div class="sms-consent">
+          <label for="f-sms-updates"><input id="f-sms-updates" name="sms_quote_updates" type="checkbox" value="yes"> <span>I agree to receive text messages from Big Country Renovation and Landscaping LLC about my quote, scheduling and job updates. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
+          <label for="f-sms-offers"><input id="f-sms-offers" name="sms_offers" type="checkbox" value="yes"> <span>I agree to receive occasional offers and promotions by text from Big Country Renovation and Landscaping LLC. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
+        </div>
         <button class="btn btn-primary" type="submit">Request my quote</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         <p class="form-note">Rather talk? <a href="tel:+18087209075">Call or text (808) 720-9075</a>.</p>
+        <p class="form-note legal-links"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></p>
+
       </form>
     </div>
   </div>
@@ -647,6 +660,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
   <div class="wrap">
     <div><strong style="color:var(--on-dark)">Big Country Renovation &amp; Landscaping</strong><br>Kauai, Hawaii · <a href="tel:+18087209075">(808) 720-9075</a></div>
     <div>Big Country Renovation and Landscaping LLC<br><a class="site-credit" href="https://mornpark.com" rel="noopener">Website by Morning Park</a></div>
+    <div class="legal-links"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 
@@ -673,6 +687,8 @@ footer .site-credit{font-size:.82rem;opacity:.85}
           need: form.need.value,
           area: form.area.value.trim(),
           details: form.details.value.trim(),
+          sms_quote_updates: form.sms_quote_updates.checked ? "Yes" : "No",
+          sms_offers: form.sms_offers.checked ? "Yes" : "No",
           _subject: "New quote request from bigcon3.com: " + form.name.value.trim(),
           _cc: "nicolasmcpeek@bigcon3.com",
           _template: "table",
