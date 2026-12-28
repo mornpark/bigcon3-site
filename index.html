@@ -68,12 +68,12 @@ a{color:var(--dirt-dk)}
 .preview-bar{background:#2b2b2b;color:#f0f0f0;font-size:.82rem;text-align:center;padding:6px 12px}
 .preview-bar strong{color:#fff}
 
-header.site{position:relative;z-index:5;height:68px;color:#fff}   /* above .hero (z 4 on desktop), which is pulled up under it */
+header.site{position:relative;z-index:5;height:108px;color:#fff}   /* tall enough for the 92px logo plus breathing room; hero is pulled up under it */
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--narrow);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.95rem;line-height:1.15;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 /* Nico's logo, the only one on the page: drawn in once by its Higgsfield animation (white lines on black).
    The canvas keeps only the lines (brightness becomes see-through), so no blend mode is needed up here. */
-.brand .logo-v3{position:relative;display:block;width:92px;height:92px;margin-block:-12px -12px}
+.brand .logo-v3{position:relative;display:block;width:92px;height:92px;margin-block:0}
 .logo-v3 img,.logo-v3 video{position:absolute;inset:0;width:100%;height:100%}
 .logo-v3 video{display:none}
 .js .logo-v3:not(.done) img{visibility:hidden}   /* JS on: the still waits for the draw-in (fallbacks below) */
@@ -83,7 +83,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .call svg{width:18px;height:18px}
 
 /* HERO: the silent montage fills the screen; the type is the subject, the footage supports it */
-.hero{position:relative;margin-top:-68px;padding:96px 0 44px;min-height:100svh;color:#fff;background:#0d1710;overflow:hidden;display:flex;align-items:flex-start}
+.hero{position:relative;margin-top:-108px;padding:136px 0 44px;min-height:100svh;color:#fff;background:#0d1710;overflow:hidden;display:flex;align-items:flex-start}
 .hero-bg{position:absolute;inset:0;z-index:0;background:#0d1710 url(assets/site/montage-hero-poster.jpg) center/cover no-repeat}
 .hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,7,.62) 0,rgba(5,10,7,.22) 34%,rgba(5,10,7,.28) 62%,rgba(5,10,7,.78) 100%)}
@@ -314,7 +314,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:var(--on-dark)}
 
 @media (max-width:860px){
-  .hero{min-height:88svh;padding:84px 0 30px}
+  .hero{min-height:88svh;padding:124px 0 30px}
   .hero-bg{background-image:url(assets/site/montage-hero-poster-720.jpg)}
   .mega{font-size:9.6cqw;line-height:.9}.mega span{white-space:normal;text-wrap:balance}
   .mega span:first-child{white-space:nowrap}
@@ -342,7 +342,7 @@ footer a{color:var(--on-dark)}
   .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .field label{font-size:.85rem}
   .brand span{display:none}
-  .brand .logo-v3{width:66px;height:66px;margin-block:-4px}
+  .brand .logo-v3{width:66px;height:66px;margin-block:0}
   .areas-band .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .areas-art{min-height:380px}
   section{padding-block:40px}
