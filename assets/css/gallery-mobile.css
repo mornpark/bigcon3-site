@@ -1,0 +1,67 @@
+/* Mobile swipe gallery (Site Studio, 2026-12-29).
+   Everything here is scoped to max-width 860px (the site's existing mobile breakpoint)
+   or to controls that only exist inside the mobile lightbox, so desktop is unchanged.
+   Without JS nothing here applies to the page galleries (classes are added by gallery-mobile.js). */
+
+/* Controls that live in the shared lightbox: hidden unless the mobile gallery opened it. */
+.lightbox .gm-lb-nav,
+.lightbox .gm-count{display:none}
+
+@media (max-width:860px){
+  /* Stop a swipe past the first/last slide from turning into a browser Back/Forward navigation. */
+  html,body{overscroll-behavior-x:none}
+  /* Main image becomes a horizontal scroll-snap carousel; the original single stage is kept for desktop and for the existing script. */
+  .gallery.gm .viewer > .stage{display:none}
+  .gallery.gm .gm-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:none;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#0d1710;outline-offset:-3px}
+  .gallery.gm .gm-track::-webkit-scrollbar{display:none}
+  .gallery.gm .gm-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;min-height:240px;background:#0d1710}
+  .gallery.gm .gm-slide > img,.gallery.gm .gm-slide > video{display:block;width:auto;height:auto;max-width:100%;max-height:72vh;cursor:zoom-in}
+  .gallery.gm .gm-slide .slide-wrap{height:72vh}
+  /* Before/after slides: horizontal drags swipe the carousel; the "Slide" range control still moves the divider. */
+  .gallery.gm .gm-slide .slide-wrap .ba,.gallery.gm .gm-slide .slide-wrap .ba img{touch-action:pan-x pan-y}
+
+  /* Prev / counter / next row, right under the main image. */
+  .gallery.gm .gm-nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 14px 0;background:#0d1710;color:#fff}
+  .gallery.gm .gm-nav[hidden]{display:none}
+  .gm-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0 0 3px}
+  .gm-arrow:hover{background:rgba(255,255,255,.18)}
+  .gm-arrow[aria-disabled="true"]{opacity:.35;cursor:default}
+  .gm-arrow:focus-visible,.gm-dot:focus-visible,.gallery.gm .gm-track:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .gm-count{min-width:4.5em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+  /* Dots (only for galleries with 12 items or fewer). */
+  .gallery.gm .gm-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:2px 10px 4px;background:#0d1710}
+  .gallery.gm .gm-dots[hidden]{display:none}
+  .gm-dot{width:24px;height:32px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+  .gm-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .gm-dot[aria-current="true"]::before{background:var(--sun);transform:scale(1.35)}
+
+  /* Thumbnails: one horizontal strip directly under the main image, 64px tap targets. */
+  .gallery.gm .thumb-col{min-width:0}
+  .gallery.gm .thumbs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;scroll-padding-inline:8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .gallery.gm .thumbs button{flex:0 0 64px;width:64px;height:64px;scroll-snap-align:center}
+}
+
+@media (min-width:861px){
+  .gm-track,.gm-nav,.gm-dots{display:none!important}
+}
+
+/* Mobile lightbox: swipeable full-screen track with prev/next and a counter. */
+@media (max-width:860px){
+  .lightbox.gm-lb{padding:0;overflow:hidden}
+  .lightbox.gm-lb .lb-stage{display:block;height:calc(100dvh - 76px);height:calc(100vh - 76px)}
+  .lightbox.gm-lb .gm-lb-track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:none;scrollbar-width:none}
+  .lightbox.gm-lb .gm-lb-track::-webkit-scrollbar{display:none}
+  .lightbox.gm-lb .gm-lb-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:auto;padding:8px}
+  .lightbox.gm-lb .gm-lb-slide > img,.lightbox.gm-lb .gm-lb-slide > video{display:block;width:auto;height:auto;max-width:100%;max-height:100%;margin:0 auto;object-fit:contain;touch-action:pan-x pan-y pinch-zoom}
+  .lightbox.gm-lb .gm-lb-slide .slide-wrap{height:100%}
+  .lightbox.gm-lb .gm-lb-slide .slide-wrap .ba,.lightbox.gm-lb .gm-lb-slide .slide-wrap .ba img{touch-action:pan-x pan-y}
+  .lightbox.gm-lb .lb-bar{margin:0;padding:10px 14px;gap:10px}
+  .lightbox.gm-lb .lb-bar p{flex:1 1 auto;min-width:0;font-size:.92rem}
+  .lightbox.gm-lb .gm-count{display:block;flex:none}
+  .lightbox.gm-lb .lb-close{min-height:44px}
+  .lightbox.gm-lb .gm-lb-nav{display:grid;place-items:center;position:absolute;top:calc(50% - 60px);z-index:2;width:48px;height:48px;background:rgba(11,19,14,.72)}
+  .lightbox.gm-lb .gm-lb-prev{left:8px}
+  .lightbox.gm-lb .gm-lb-next{right:8px}
+  .lightbox.gm-lb .gm-lb-nav[hidden]{display:none}
+}
