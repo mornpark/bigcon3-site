@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://bigcon3.com/kauai-construction.html">
 <meta property="og:description" content="A look at some of Nico's past projects on Kauai: photos and video from past jobs, including a side-yard concrete walk, a lanai cover and roof work.">
 <meta name="theme-color" content="#16261c">
-<link rel="icon" href="assets/logo/v3/favicon-96.png">
+<link rel="icon" href="assets/logo/v3/favicon-96-755.png">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
@@ -406,6 +406,20 @@ footer .site-credit{font-size:.82rem;opacity:.85}
 .svc-hero .referral-callout{max-width:48em}
 @media (max-width:860px){.referral-callout{margin-top:18px;padding:16px 18px;font-size:1.0625rem}}
 </style>
+<style>
+/* Desktop header (2026-12-29): the logo image is centred on the page, the wordmark sits right beside it, the phone button stays at the far right */
+@media (min-width:861px){
+  header.site .wrap{position:relative}
+  header.site .brand{position:absolute;left:50%;top:50%;transform:translate(-46px,-50%)}
+  header.site .call{margin-left:auto}
+}
+/* 861-1179px: keep at least 16px between the wordmark and the phone button by letting the wordmark shrink/wrap */
+@media (min-width:861px) and (max-width:1179px){
+  header.site .brand > span:not(.logo-v3){max-width:calc(50vw - 298px)}
+  header.site .brand small{font-size:clamp(.56rem, calc(50vw - 460px), .72rem)}
+}
+</style>
+
 <link rel="stylesheet" href="assets/css/gallery-mobile.css">
 </head>
 <body>
@@ -413,7 +427,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Big Country Renovation and Landscaping LLC, home">
-      <span class="logo-v3 done"><img src="assets/logo/v3/logo-v3-white-240.webp" width="92" height="92" alt="Big Country Renovation and Landscaping LLC logo"></span>
+      <span class="logo-v3 done"><img src="assets/logo/v3/logo-v3-white-240-755.webp" width="92" height="92" alt="Big Country Renovation and Landscaping LLC logo"></span>
       <span>Big Country<small>Renovation &amp; Landscaping LLC · Kauai</small></span>
     </a>
     <a class="call" href="tel:+18087552675"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>(808) 755-2675</a>

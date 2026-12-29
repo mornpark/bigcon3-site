@@ -9,10 +9,10 @@
 <meta property="og:title" content="Big Country Renovation & Landscaping · Kauai">
 <meta property="og:url" content="https://bigcon3.com/">
 <meta property="og:description" content="Land clearing, hauling and landscaping on Kauai. Call (808) 755-2675.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="assets/og-755.jpg">
 <meta name="theme-color" content="#16261c">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="assets/logo/v3/favicon-96.png">
+<link rel="icon" href="assets/logo/v3/favicon-96-755.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-var-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/site/montage-hero-poster.jpg" fetchpriority="high" media="(min-width: 861px)">
 <link rel="preload" as="image" href="assets/site/montage-hero-poster-720.jpg" fetchpriority="high" media="(max-width: 860px)">
@@ -24,8 +24,8 @@
       "@type": "LandscapingBusiness",
       "name": "Big Country Renovation & Landscaping",
       "telephone": "+1-808-755-2675",
-      "image": "assets/og.jpg",
-      "logo": "assets/logo/v3/logo-v3-original-480.webp",
+      "image": "assets/og-755.jpg",
+      "logo": "assets/logo/v3/logo-v3-original-480-755.webp",
       "areaServed": { "@type": "Place", "name": "Kauai, Hawaii" },
       "address": { "@type": "PostalAddress", "addressRegion": "HI", "addressCountry": "US" },
       "knowsAbout": ["Land clearing", "Hauling", "Debris removal", "Green waste removal", "Yard cleanup", "Landscaping", "Mini excavator work"]
@@ -389,6 +389,20 @@ footer .site-credit{font-size:.82rem;opacity:.85}
 .svc-hero .referral-callout{max-width:48em}
 @media (max-width:860px){.referral-callout{margin-top:18px;padding:16px 18px;font-size:1.0625rem}}
 </style>
+<style>
+/* Desktop header (2026-12-29): the logo image is centred on the page, the wordmark sits right beside it, the phone button stays at the far right */
+@media (min-width:861px){
+  header.site .wrap{position:relative}
+  header.site .brand{position:absolute;left:50%;top:50%;transform:translate(-46px,-50%)}
+  header.site .call{margin-left:auto}
+}
+/* 861-1179px: keep at least 16px between the wordmark and the phone button by letting the wordmark shrink/wrap */
+@media (min-width:861px) and (max-width:1179px){
+  header.site .brand > span:not(.logo-v3){max-width:calc(50vw - 298px)}
+  header.site .brand small{font-size:clamp(.56rem, calc(50vw - 460px), .72rem)}
+}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -396,7 +410,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Big Country Renovation and Landscaping LLC, back to the top">
-      <span class="logo-v3"><img src="assets/logo/v3/logo-v3-white-240.webp" width="92" height="92" alt="Big Country Renovation and Landscaping LLC logo: the island of Kauai with mountains, palms, an excavator and trailer, a house and a mower; hauling, remodeling, demolition, land clearing; (808) 755-2675"><video class="logo-anim" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+      <span class="logo-v3"><img src="assets/logo/v3/logo-v3-white-240-755.webp" width="92" height="92" alt="Big Country Renovation and Landscaping LLC logo: the island of Kauai with mountains, palms, an excavator and trailer, a house and a mower; hauling, remodeling, demolition, land clearing; (808) 755-2675"><video class="logo-anim" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
       <span>Big Country<small>Renovation &amp; Landscaping LLC · Kauai</small></span>
     </a>
     <a class="call" href="tel:+18087552675"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>(808) 755-2675</a>
@@ -550,7 +564,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
   <div class="wrap">
     <div class="areas-art">
       <video class="bg" id="areas-video" muted loop playsinline preload="none" poster="assets/site/areas-bg-loop-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/site/areas-bg-loop.mp4" type="video/mp4"></video>
-      <span class="areas-logo" role="img" aria-label="Big Country Renovation and Landscaping LLC logo"><video id="areas-logo-video" muted playsinline preload="none" data-poster="assets/site/logo-v3-anim-480-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/site/logo-v3-anim-480.mp4" type="video/mp4"></video></span>
+      <span class="areas-logo" role="img" aria-label="Big Country Renovation and Landscaping LLC logo"><video id="areas-logo-video" muted playsinline preload="none" data-poster="assets/site/logo-v3-anim-480-poster-755.jpg" aria-hidden="true" tabindex="-1"><source src="assets/site/logo-v3-anim-480.mp4" type="video/mp4"></video></span>
     </div>
     <div class="areas-list">
       <p class="areas-kicker">Areas we serve</p>
@@ -752,8 +766,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
     const alv = document.getElementById("areas-logo-video");        // the same draw-in, when the areas section comes into view
     if (alv) {
       const still = () => { alv.poster = alv.dataset.poster; };
-      if (!("IntersectionObserver" in window)) still();
-      else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); alv.preload = "auto"; alv.play().catch(still); } }, { threshold: 0.4 }); io.observe(alv); }
+      still();   // 2026-12-29: the draw-in video still shows the old (808) 720 9075 number, so the 755 poster still is shown instead
     }
     const av = document.getElementById("areas-video");             // the valley breathes only while it's on screen
     if (av && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { av.preload = "auto"; av.play().catch(() => {}); } else av.pause(); }, { threshold: 0.2 }).observe(av);
@@ -766,7 +779,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
     if (!v) return;
     const done = () => box.classList.add("done");
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-    if (safari) { done(); return; }   // the .mov has no real alpha layer (it plays as a solid white square on iPhone/Safari), so Safari shows the still logo
+    done(); return;   // 2026-12-29: the draw-in videos still show the old (808) 720 9075 number, so every browser shows the 755 still logo
     v.src = "assets/site/logo-v3-alpha.webm";
     let started = false;
     v.addEventListener("playing", () => { started = true; box.classList.add("anim"); }, { once: true });
