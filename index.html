@@ -154,6 +154,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .form-status{margin:10px 0 0;font-weight:700;color:#fff}
 .sms-consent{margin:14px 0 0;display:grid;gap:10px}
 .sms-consent label{display:flex;gap:10px;align-items:flex-start;color:#eef2ec;font-size:.82rem;line-height:1.4;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.sms-consent-note{margin:-4px 0 0;color:#eef2ec;font-size:.82rem;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.85)}
 .sms-consent input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:var(--sun)}
 .legal-links{margin:8px 0 0}
 footer .legal-links{margin:0;flex-basis:100%}
@@ -456,8 +457,8 @@ footer .site-credit{font-size:.82rem;opacity:.85}
         </div>
 
         <div class="sms-consent">
-          <label for="f-sms-updates"><input id="f-sms-updates" name="sms_quote_updates" type="checkbox" value="yes"> <span>I agree to receive text messages from Big Country Renovation and Landscaping LLC about my quote, scheduling and job updates. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
-          <label for="f-sms-offers"><input id="f-sms-offers" name="sms_offers" type="checkbox" value="yes"> <span>I agree to receive occasional offers and promotions by text from Big Country Renovation and Landscaping LLC. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
+          <label for="f-sms-updates"><input id="f-sms-updates" name="sms_quote_updates" type="checkbox" aria-describedby="sms-consent-note" value="yes"> <span>I consent to receive non-marketing text messages from Big Country Renovation and Landscaping LLC about my quote request, appointment scheduling, and job updates. Message frequency may vary, message &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.</span></label>
+          <p class="sms-consent-note" id="sms-consent-note">Optional. Consent is not a condition of purchase or service.</p>
         </div>
         <button class="btn btn-primary" type="submit">Request my quote</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -669,6 +670,7 @@ footer .site-credit{font-size:.82rem;opacity:.85}
   /* ---------- Lead form (emails Justin + Nico via FormSubmit) ---------- */
   const form = document.getElementById("lead"), status = document.getElementById("form-status");
   const FORM_ENDPOINT = "https://formsubmit.co/ajax/jp@mornpark.com";
+  const CONSENT_ENDPOINT = "https://nico-consent-store.backwaterstill.workers.dev/consent";
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (form.website.value) return;   // honeypot: bots fill this hidden field
@@ -677,6 +679,24 @@ footer .site-credit{font-size:.82rem;opacity:.85}
     if (missing.length) { status.textContent = "Please fill in: " + missing.map((el) => el.labels[0].textContent).join(", ") + "."; missing[0].focus(); return; }
     const btn = form.querySelector("button[type=submit]");
     btn.disabled = true; status.textContent = "Sending...";
+    // Save the consent record without waiting, so the email flow is not delayed.
+    try {
+      const consentBody = JSON.stringify({
+        phone: form.phone.value.trim(),
+        sms_quote_updates: form.sms_quote_updates.checked ? "yes" : "no",
+        sms_offers: "not_offered",
+        wording_version: "bigcon3-sms-v2",
+        page_url: location.origin + location.pathname,
+        form_id: form.id || "lead",
+        submission_id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(16).slice(2))
+      });
+      fetch(CONSENT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: consentBody,
+        keepalive: true
+      }).catch(() => {});
+    } catch (err) {}
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -688,7 +708,6 @@ footer .site-credit{font-size:.82rem;opacity:.85}
           area: form.area.value.trim(),
           details: form.details.value.trim(),
           sms_quote_updates: form.sms_quote_updates.checked ? "Yes" : "No",
-          sms_offers: form.sms_offers.checked ? "Yes" : "No",
           _subject: "New quote request from bigcon3.com: " + form.name.value.trim(),
           _cc: "nicolasmcpeek@bigcon3.com",
           _template: "table",
