@@ -746,7 +746,8 @@ footer .site-credit{font-size:.82rem;opacity:.85}
     if (!v) return;
     const done = () => box.classList.add("done");
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-    v.src = safari ? "assets/site/logo-v3-alpha.mov" : "assets/site/logo-v3-alpha.webm";
+    if (safari) { done(); return; }   // the .mov has no real alpha layer (it plays as a solid white square on iPhone/Safari), so Safari shows the still logo
+    v.src = "assets/site/logo-v3-alpha.webm";
     let started = false;
     v.addEventListener("playing", () => { started = true; box.classList.add("anim"); }, { once: true });
     v.addEventListener("ended", () => { done(); setTimeout(() => box.classList.remove("anim"), 200); });   // hand back to the crisp still
